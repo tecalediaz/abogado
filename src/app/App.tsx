@@ -3,7 +3,6 @@ import { lazy, Suspense, useCallback, useLayoutEffect, useState } from 'react'
 import { LenisProvider } from './providers/LenisProvider'
 import { MotionPreferenceProvider } from './providers/MotionPreferenceProvider'
 import { ThemeProvider } from './providers/ThemeProvider'
-import { CustomCursor } from '../components/layout/CustomCursor'
 import { LoadingScreen } from '../components/layout/LoadingScreen'
 import { ScrollProgress } from '../components/layout/ScrollProgress'
 import { SiteFooter } from '../components/layout/SiteFooter'
@@ -59,7 +58,6 @@ export function App() {
             Ir al contenido principal
           </a>
           <ScrollProgress />
-          <CustomCursor />
           <SiteHeader />
           <main id="main-content">
             <HeroSection />
