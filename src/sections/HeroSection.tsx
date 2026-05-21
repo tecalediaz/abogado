@@ -1,111 +1,90 @@
-import { useGSAP } from '@gsap/react'
-import { useRef } from 'react'
+import { useEffect, useState } from 'react'
 
-import { runHeroIntro } from '../animations/heroTimeline'
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
-import { MagneticButton } from '../components/shared/MagneticButton'
+import { Stars } from '../components/shared/Stars'
+import { REVIEWS } from '../constants/reviews'
 import { SITE } from '../constants/site'
-import { useSmoothScrollTo } from '../hooks/useSmoothScrollTo'
-export function HeroSection() {
-  const root = useRef<HTMLElement>(null)
-  const reduced = usePrefersReducedMotion()
-  const scrollTo = useSmoothScrollTo()
 
-  useGSAP(
-    () => {
-      const cleanup = runHeroIntro(root.current, reduced)
-      return typeof cleanup === 'function' ? cleanup : undefined
-    },
-    { scope: root, dependencies: [reduced] },
-  )
+export function HeroSection() {
+  const [reviewIndex, setReviewIndex] = useState(0)
+  const review = REVIEWS[reviewIndex]
+  const phoneHref = `tel:${SITE.phone.replace(/\s/g, '')}`
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setReviewIndex((i) => (i + 1) % REVIEWS.length)
+    }, 6000)
+    return () => clearInterval(id)
+  }, [])
 
   return (
     <section
-      ref={root}
       id="inicio"
-      className="relative flex min-h-[100dvh] flex-col justify-end overflow-hidden pb-16 pt-32 sm:pb-24 sm:pt-40"
+      className="relative min-h-[min(85vh,720px)] overflow-hidden"
       aria-labelledby="hero-title"
     >
-      <div className="pointer-events-none absolute inset-0">
-        <div
-          className="absolute -left-1/4 top-0 h-[min(70vw,520px)] w-[min(70vw,520px)] rounded-full bg-gold/10 blur-[120px]"
-          data-hero-orb
-        />
-        <div
-          className="absolute -right-1/4 bottom-0 h-[min(60vw,480px)] w-[min(60vw,480px)] rounded-full bg-gold/5 blur-[100px]"
-          data-hero-orb
-        />
-        <svg
-          className="absolute inset-0 h-full w-full opacity-[0.07]"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden
-        >
-          <defs>
-            <pattern
-              id="legalGrid"
-              width="48"
-              height="48"
-              patternUnits="userSpaceOnUse"
-            >
-              <path
-                d="M48 0H0V48"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="0.5"
-                className="text-gold"
-              />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#legalGrid)" />
-        </svg>
-        <div className="absolute inset-0 bg-gradient-to-t from-void via-void/70 to-transparent" />
-      </div>
+      <img
+        src={SITE.heroImage}
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/40" />
 
-      <div className="container-vc relative">
-        <div className="max-w-5xl overflow-hidden">
+      <div className="container-bb relative flex min-h-[min(85vh,720px)] flex-col justify-end pb-12 pt-24 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+        <div className="max-w-lg">
+          <div
+            key={review.id}
+            className="rounded-sm bg-black/55 p-5 text-white backdrop-blur-sm"
+          >
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-vc-accent-muted text-sm font-bold text-white">
+                {review.initial}
+              </span>
+              <div>
+                <Stars />
+                <p className="text-xs text-white/80">Reseña de {review.author}</p>
+              </div>
+            </div>
+            <p className="mt-3 font-serif text-lg italic leading-snug">
+              «{review.quote}»
+            </p>
+          </div>
+
           <h1
             id="hero-title"
-            className="font-display text-[clamp(2.75rem,8vw,6.5rem)] font-medium leading-[0.95] tracking-tight text-ivory"
+            className="mt-8 font-serif text-4xl font-normal text-white sm:text-5xl lg:text-6xl"
           >
-            <span className="block overflow-hidden">
-              <span className="block" data-hero-line>
-                Cuando el negocio entra en conflicto
-              </span>
-            </span>
-            <span className="block overflow-hidden">
-              <span className="mt-2 block text-gold/95" data-hero-line>
-                con precisión absoluta.
-              </span>
-            </span>
+            Abogado de {SITE.practiceLabel} en {SITE.city}
           </h1>
-        </div>
 
-        <p
-          className="mt-8 max-w-xl text-base leading-relaxed text-slate sm:text-lg"
-          data-hero-sub
-        >
-          {SITE.description}
-        </p>
+          <a
+            href="#contacto"
+            className="btn-primary mt-8 inline-block no-underline"
+          >
+            {SITE.ctaPrimary}
+          </a>
+        </div>
 
         <div
-          className="mt-10 flex flex-wrap items-center gap-4"
-          data-hero-cta
+          className="mt-8 flex h-28 w-28 shrink-0 flex-col items-center justify-center rounded-full border-4 border-vc-accent bg-vc-accent text-center text-vc-on-accent lg:mt-0 lg:mb-8"
+          aria-label="Sin honorarios si no hay resultado, ficticio"
         >
-          <MagneticButton
-            size="lg"
-            onClick={() => scrollTo('#contacto')}
-          >
-            Agendar consulta
-          </MagneticButton>
-          <MagneticButton
-            size="lg"
-            variant="goldOutline"
-            onClick={() => scrollTo('#casos')}
-          >
-            Ver casos destacados
-          </MagneticButton>
+          <span className="text-[9px] font-bold uppercase leading-tight">
+            Sin costos
+          </span>
+          <span className="text-[9px] font-bold uppercase leading-tight">
+            si no hay
+          </span>
+          <span className="font-serif text-xl font-bold">resultado</span>
+          <span className="text-[8px] uppercase">(demo)</span>
         </div>
       </div>
+
+      <a
+        href={phoneHref}
+        className="fixed bottom-6 right-6 z-40 hidden rounded-full bg-vc-primary px-5 py-3 text-sm font-bold text-vc-on-primary shadow-lg no-underline transition hover:bg-vc-primary-hover sm:inline-flex"
+      >
+        {SITE.phoneDisplay}
+      </a>
     </section>
   )
 }

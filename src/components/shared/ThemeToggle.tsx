@@ -2,36 +2,31 @@ import { Moon, Sun } from 'lucide-react'
 
 import { useTheme } from '../../hooks/useTheme'
 import { cn } from '../../lib/utils'
-import { Button } from '../ui/button'
 
 type ThemeToggleProps = {
-  compact?: boolean
   className?: string
 }
 
-export function ThemeToggle({ compact = false, className }: ThemeToggleProps) {
+export function ThemeToggle({ className }: ThemeToggleProps) {
   const { theme, toggleTheme } = useTheme()
   const isDark = theme === 'dark'
 
   return (
-    <Button
+    <button
       type="button"
-      variant="ghost"
-      size="icon"
       className={cn(
-        'shrink-0 rounded-full text-ivory hover:bg-ivory/10 hover:text-gold',
-        compact ? 'h-8 w-8' : 'h-9 w-9 sm:h-10 sm:w-10',
+        'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-vc-border bg-vc-card text-vc-text transition hover:border-vc-accent-muted hover:text-vc-accent',
         className,
       )}
       onClick={toggleTheme}
-      aria-label={isDark ? 'Activar tema claro' : 'Activar tema oscuro'}
-      title={isDark ? 'Tema claro' : 'Tema oscuro'}
+      aria-label={isDark ? 'Activar modo claro' : 'Activar modo oscuro'}
+      title={isDark ? 'Modo claro' : 'Modo oscuro'}
     >
       {isDark ? (
-        <Sun className={cn(compact ? 'h-4 w-4' : 'h-[1.125rem] w-[1.125rem]')} />
+        <Sun className="h-4 w-4" aria-hidden />
       ) : (
-        <Moon className={cn(compact ? 'h-4 w-4' : 'h-[1.125rem] w-[1.125rem]')} />
+        <Moon className="h-4 w-4" aria-hidden />
       )}
-    </Button>
+    </button>
   )
 }

@@ -14,10 +14,10 @@ import {
 const STORAGE_KEY = 'vc-theme'
 
 function readStoredTheme(): Theme {
-  if (typeof window === 'undefined') return 'dark'
+  if (typeof window === 'undefined') return 'light'
   const stored = localStorage.getItem(STORAGE_KEY)
   if (stored === 'light' || stored === 'dark') return stored
-  return 'dark'
+  return 'light'
 }
 
 function applyTheme(theme: Theme) {
@@ -27,7 +27,7 @@ function applyTheme(theme: Theme) {
 
   const meta = document.querySelector('meta[name="theme-color"]')
   if (meta) {
-    meta.setAttribute('content', theme === 'dark' ? '#1E1C18' : '#E4DCD0')
+    meta.setAttribute('content', theme === 'dark' ? '#0F0A1A' : '#F8F7F4')
   }
 }
 

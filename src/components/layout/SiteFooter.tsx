@@ -1,86 +1,66 @@
-import { Building2 } from 'lucide-react'
-
-import { Separator } from '../ui/separator'
 import { NAV_ITEMS } from '../../constants/navigation'
 import { SITE } from '../../constants/site'
-import { useSmoothScrollTo } from '../../hooks/useSmoothScrollTo'
 
 export function SiteFooter() {
-  const scrollTo = useSmoothScrollTo()
+  const scrollTo = (href: string) => {
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+  }
 
   return (
-    <footer className="border-t border-ivory/12 bg-void pb-10 pt-16">
-      <div className="container-vc grid gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <p className="font-display text-2xl tracking-[0.2em] text-gold">V&C</p>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate">
-            {SITE.name}. Derecho corporativo, M&A y arbitraje con presencia en
-            cuatro centros financieros globales.
+    <footer className="border-t border-vc-border bg-vc-primary py-12 text-vc-on-primary">
+      <div className="container-bb grid gap-10 md:grid-cols-3">
+        <div>
+          <img
+            src={SITE.logoDark}
+            alt={SITE.name}
+            className="h-9 w-auto max-w-[10rem] object-contain object-left"
+          />
+          <p className="mt-4 text-sm text-white/70">
+            {SITE.tagline} {SITE.city}, {SITE.region}.
           </p>
-          <a
-            href="#"
-            className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-slate transition hover:text-gold"
-            aria-label="LinkedIn (demostración)"
-            onClick={(e) => e.preventDefault()}
-          >
-            <Building2 className="h-4 w-4" />
-            LinkedIn
-          </a>
         </div>
 
-        <nav
-          className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-5"
-          aria-label="Pie de página"
-        >
-          {NAV_ITEMS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className="text-left text-xs uppercase tracking-[0.14em] text-slate transition hover:text-ivory"
-              onClick={() => scrollTo(item.href)}
-            >
-              {item.label}
-            </button>
-          ))}
+        <nav aria-label="Pie de página">
+          <p className="text-xs font-bold uppercase tracking-wider text-white/60">
+            Enlaces
+          </p>
+          <ul className="mt-4 space-y-2">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  className="text-sm text-vc-on-primary/90 transition hover:text-vc-accent"
+                  onClick={() => scrollTo(item.href)}
+                >
+                  {item.label}
+                </button>
+              </li>
+            ))}
+          </ul>
         </nav>
 
-        <div className="lg:col-span-3">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-gold">
-            Boletín ejecutivo
+        <div>
+          <p className="text-xs font-bold uppercase tracking-wider text-white/60">
+            Contacto
           </p>
-          <p className="mt-2 text-xs text-slate">
-            Perspectivas trimestrales sobre M&A y arbitraje (contenido ficticio).
-          </p>
-          <form
-            className="mt-4 flex gap-2"
-            onSubmit={(e) => {
-              e.preventDefault()
-            }}
+          <a
+            href={`tel:${SITE.phone.replace(/\s/g, '')}`}
+            className="mt-4 block font-serif text-xl font-bold text-vc-on-primary no-underline transition hover:text-vc-accent"
           >
-            <label htmlFor="newsletter-email" className="sr-only">
-              Correo electrónico
-            </label>
-            <input
-              id="newsletter-email"
-              type="email"
-              placeholder="correo@empresa.com"
-              className="h-10 flex-1 rounded-md border border-input bg-carbon px-3 text-sm text-ivory placeholder:text-slate/60"
-            />
-            <button
-              type="submit"
-              className="rounded-md bg-gold px-4 text-xs font-semibold uppercase tracking-[0.12em] text-void transition hover:bg-gold/90"
-            >
-              Unirse
-            </button>
-          </form>
+            {SITE.phone}
+          </a>
+          <a
+            href={`mailto:${SITE.email}`}
+            className="mt-2 block text-sm text-vc-on-primary/80 no-underline transition hover:text-vc-accent"
+          >
+            {SITE.email}
+          </a>
         </div>
       </div>
 
-      <Separator className="container-vc my-10 bg-border" />
-
-      <div className="container-vc flex flex-col gap-4 text-center text-[11px] leading-relaxed text-slate sm:flex-row sm:justify-between sm:text-left">
+      <div className="container-bb mt-10 border-t border-white/20 pt-8 text-center text-xs text-white/60">
         <p>© {new Date().getFullYear()} {SITE.shortName}. Todos los derechos reservados.</p>
-        <p className="max-w-xl">{SITE.disclaimer}</p>
+        <p className="mx-auto mt-3 max-w-2xl">{SITE.disclaimer}</p>
       </div>
     </footer>
   )

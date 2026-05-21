@@ -19,9 +19,9 @@ export function AboutSection() {
       <div className="container-vc">
         <SectionHeading
           titleId="estudio-heading"
-          eyebrow={`Desde ${SITE.founded} · ${SITE.location}`}
+          eyebrow={`Desde ${SITE.founded} · ${SITE.city}, ${SITE.region}`}
           title="Un abogado, un criterio, cada expediente."
-          description="Velmont Abogados es un estudio unipersonal en Córdoba orientado a juicios comerciales. Atendemos empresas, comerciantes y profesionales con conflictos contractuales, societarios o de cobranza — con estrategia clara y contacto directo con quien litiga."
+          description="Pilar Legal es un estudio unipersonal en Córdoba orientado a juicios comerciales. Atendemos empresas, comerciantes y profesionales con conflictos contractuales, societarios o de cobranza — con estrategia clara y contacto directo con quien litiga."
           icon={Landmark}
         />
 

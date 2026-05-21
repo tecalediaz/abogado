@@ -1,88 +1,120 @@
-import { useLenis } from 'lenis/react'
-import { useEffect, useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import { useState } from 'react'
 
+import { SiteLogo } from '../shared/SiteLogo'
 import { ThemeToggle } from '../shared/ThemeToggle'
-import { Button } from '../ui/button'
+import { NAV_ITEMS } from '../../constants/navigation'
+import { SITE } from '../../constants/site'
 import { cn } from '../../lib/utils'
-import { useSmoothScrollTo } from '../../hooks/useSmoothScrollTo'
+
+const MAIN_NAV = NAV_ITEMS.filter((item) => item.id !== 'contacto')
+const CONTACT = NAV_ITEMS.find((item) => item.id === 'contacto')
 
 export function SiteHeader() {
-  const scrollTo = useSmoothScrollTo()
-  const lenis = useLenis()
-  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
+  const phoneHref = `tel:${SITE.phone.replace(/\s/g, '')}`
 
-  useEffect(() => {
-    const updateFromY = (y: number) => {
-      setScrolled(y > 48)
-    }
-
-    if (lenis) {
-      const unsub = lenis.on('scroll', () => {
-        updateFromY(lenis.scroll)
-      })
-      updateFromY(lenis.scroll)
-      return () => {
-        unsub()
-      }
-    }
-
-    const onScroll = () => updateFromY(window.scrollY)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [lenis])
-
-  const handleNav = (href: string) => {
-    scrollTo(href)
+  const scrollTo = (href: string) => {
+    setOpen(false)
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-[80] flex justify-center px-4 sm:px-6">
-      <div
-        className={cn(
-          'pointer-events-auto flex w-full max-w-2xl items-center justify-between gap-3 border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
-          scrolled
-            ? 'mt-3 max-w-xl rounded-full border-gold/25 bg-[var(--glass-bg)] px-3.5 py-2 shadow-[var(--glass-shadow)] backdrop-blur-xl sm:max-w-2xl sm:px-4'
-            : 'mt-5 max-w-2xl rounded-full border-ivory/10 bg-[var(--glass-bg)] px-5 py-3.5 shadow-[var(--header-shadow)] backdrop-blur-xl sm:px-6 sm:py-4',
-        )}
-      >
+    <header className="sticky top-0 z-50 border-b border-vc-border bg-vc-card shadow-sm transition-colors">
+      <div className="container-bb flex items-center justify-between gap-3 py-3">
         <a
           href="#inicio"
-          className="group shrink-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+          className="shrink-0 no-underline"
           onClick={(e) => {
             e.preventDefault()
-            handleNav('#inicio')
+            scrollTo('#inicio')
           }}
-          aria-label="Ir al inicio"
+          aria-label={`${SITE.name} — inicio`}
         >
-          <span
-            className={cn(
-              'font-display font-medium tracking-[0.24em] text-ivory transition-all duration-500 group-hover:text-gold',
-              scrolled ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl',
-            )}
-          >
-            V&C
-          </span>
+          <SiteLogo />
         </a>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <ThemeToggle compact={scrolled} />
-          <Button
-            type="button"
-            variant={scrolled ? 'default' : 'goldOutline'}
-            size="sm"
-            className={cn(
-              'rounded-full uppercase tracking-[0.1em] transition-all duration-500',
-              scrolled
-                ? 'h-8 px-3 text-[10px] sm:h-9 sm:px-4 sm:text-xs'
-                : 'h-9 px-4 text-[11px] sm:h-10 sm:px-5 sm:text-xs',
-            )}
-            onClick={() => handleNav('#contacto')}
-          >
-            <span className="sm:hidden">Consulta</span>
-            <span className="hidden sm:inline">Consulta confidencial</span>
-          </Button>
+        <div className="hidden items-center gap-4 lg:flex">
+          <nav className="flex items-center gap-5" aria-label="Principal">
+            {MAIN_NAV.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className="text-sm font-semibold text-vc-text no-underline transition hover:text-vc-accent-muted"
+                onClick={() => scrollTo(item.href)}
+              >
+                {item.label}
+              </button>
+            ))}
+            {CONTACT ? (
+              <button
+                type="button"
+                className="text-sm font-semibold text-vc-text transition hover:text-vc-accent-muted"
+                onClick={() => scrollTo(CONTACT.href)}
+              >
+                {CONTACT.label}
+              </button>
+            ) : null}
+            <ThemeToggle />
+          </nav>
+
+          <div className="flex flex-col items-end border-l border-vc-border pl-4">
+            <a
+              href={phoneHref}
+              className="font-serif text-xl font-bold text-vc-heading no-underline transition hover:text-vc-accent-muted"
+            >
+              {SITE.phoneDisplay}
+            </a>
+            <a
+              href="#contacto"
+              className="text-xs font-bold uppercase text-vc-link no-underline hover:text-vc-accent"
+            >
+              {SITE.ctaPhone}
+            </a>
+          </div>
         </div>
+
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="rounded p-2 text-vc-heading"
+            aria-expanded={open}
+            aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
+      </div>
+
+      <div
+        className={cn(
+          'border-t border-vc-border bg-vc-card lg:hidden',
+          open ? 'block' : 'hidden',
+        )}
+      >
+        <nav className="container-bb flex flex-col gap-2 py-4" aria-label="Móvil">
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className="py-2 text-left text-sm font-semibold text-vc-text"
+              onClick={() => scrollTo(item.href)}
+            >
+              {item.label}
+            </button>
+          ))}
+          <a
+            href={phoneHref}
+            className="py-2 font-serif text-xl font-bold text-vc-heading no-underline"
+          >
+            {SITE.phone}
+          </a>
+          <a href="#contacto" className="btn-primary mt-2 text-center no-underline">
+            {SITE.ctaPrimary}
+          </a>
+        </nav>
       </div>
     </header>
   )

@@ -2,30 +2,39 @@ import type { PracticeArea } from '../types'
 
 export const PRACTICE_AREAS: PracticeArea[] = [
   {
-    id: 'litigio',
-    title: 'Juicios comerciales',
+    id: 'incumplimiento',
+    title: 'Incumplimiento de contratos',
     shortDescription:
-      'Incumplimientos contractuales, daños y perjuicios, responsabilidad entre socios y conflictos entre proveedores y clientes.',
+      'Entregas tardías, facturación indebida, incumplimiento de exclusividad o garantías.',
     longDescription:
-      'Representación integral ante tribunales civiles y comerciales de Córdoba y el interior: redacción de demandas y contestaciones, medidas cautelares, pericias contables, audiencias y ejecución de sentencias. Trabajamos con una tesis clara desde el primer escrito.',
+      'Representamos a compradores, distribuidores y prestadores de servicios en reclamos por incumplimiento. Trabajamos daños emergentes, lucro cesante y medidas cautelares cuando hace falta frenar un perjuicio inmediato.',
     icon: 'gavel',
   },
   {
-    id: 'contratos',
-    title: 'Contratos y prevención',
+    id: 'societario',
+    title: 'Conflictos entre socios',
     shortDescription:
-      'Redacción, revisión y renegociación de contratos comerciales antes de que el conflicto escale.',
+      'Rendición de cuentas, exclusiones, disolución y salidas de socios.',
     longDescription:
-      'Contratos de suministro, distribución, prestación de servicios, alquileres comerciales y acuerdos entre socios. Identificamos cláusulas de riesgo, plazos, garantías y mecanismos de resolución de disputas adaptados al mercado local.',
+      'Asesoramos en disputas internas de sociedades comerciales: bloqueo de decisiones, retiro de utilidades, responsabilidad de administradores y disolución ordenada.',
     icon: 'merge',
   },
   {
-    id: 'cobranzas',
+    id: 'cobranza',
     title: 'Cobranzas y ejecuciones',
     shortDescription:
-      'Gestión de deuda comercial, títulos ejecutivos, mediación prejudicial y ejecución de laudos.',
+      'Pagarés, cheques, facturas impagas y ejecución de sentencias.',
     longDescription:
-      'Estrategias de cobro extrajudicial y judicial: cartas documento, medidas prejudiciales, juicios ejecutivos y seguimiento de embargos. Priorizamos recuperar el crédito con costos previsibles y plazos realistas.',
+      'Gestión prejudicial y juicios ejecutivos, embargos y seguimiento hasta el cobro efectivo. Presupuesto claro por etapa.',
     icon: 'trending-up',
+  },
+  {
+    id: 'consumo-b2b',
+    title: 'Relaciones comerciales B2B',
+    shortDescription:
+      'Conflictos con proveedores, franquicias, agencias y contratos de distribución.',
+    longDescription:
+      'Defensa y reclamo entre empresas en relaciones de consumo intermediado o contratos de adhesión revisados en sede comercial.',
+    icon: 'shield-check',
   },
 ]

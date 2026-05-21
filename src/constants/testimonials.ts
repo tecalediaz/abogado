@@ -4,7 +4,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 't1',
     quote:
-      'Nos representó en un conflicto con un proveedor clave. Entendió el negocio desde la primera reunión y cerró con un acuerdo ejecutable, no solo con un fallo bonito.',
+      'El nivel de atención superó mis expectativas. Siempre supe en qué etapa estaba el juicio y por qué.',
     author: 'Martín Schreiber',
     role: 'Gerente general',
     company: 'Distribuidora Schreiber S.A. (ficticio)',
@@ -12,15 +12,15 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 't2',
     quote:
-      'Cuando mi socio quiso salir de la empresa, Elena ordenó documentación, cuentas y negociación. Evitamos un juicio largo y costoso.',
+      'Cuando mi socio quiso salir de la empresa, Pilar ordenó documentación y negociación. Evitamos años de litigio.',
     author: 'Carolina Méndez',
     role: 'Socia fundadora',
-    company: 'Méndez & Asociados Servicios (ficticio)',
+    company: 'Méndez Servicios (ficticio)',
   },
   {
     id: 't3',
     quote:
-      'Recuperamos deudas que dábamos por perdidas. Los honorarios fueron transparentes desde el presupuesto inicial.',
+      'Recuperamos deudas que dábamos por perdidas. Honorarios transparentes desde el presupuesto inicial.',
     author: 'Jorge Laitano',
     role: 'Titular',
     company: 'Transporte Laitano (ficticio)',

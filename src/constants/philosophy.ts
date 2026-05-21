@@ -23,6 +23,6 @@ export const PHILOSOPHY_PILLARS: PhilosophyPillar[] = [
 
 export const FOUNDER_QUOTE = {
   text: 'Un juicio comercial no se gana con adornos: se gana con hechos bien narrados, plazos cumplidos y una estrategia que el tribunal puede seguir.',
-  author: 'Dra. Elena Velmont',
-  role: 'Abogada · Velmont Abogados',
+  author: 'Dra. Pilar Menéndez',
+  role: 'Abogada · Pilar Legal',
 }

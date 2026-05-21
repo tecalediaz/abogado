@@ -6,7 +6,7 @@ export const FIRM_TIMELINE: TimelineEvent[] = [
     year: '2009',
     title: 'Apertura en Córdoba',
     description:
-      'Elena Velmont abre el estudio con foco exclusivo en derecho comercial y contencioso empresarial local.',
+      'Pilar Menéndez abre el estudio con foco exclusivo en derecho comercial y contencioso empresarial local.',
   },
   {
     id: 'tl2',
@@ -25,7 +25,7 @@ export const FIRM_TIMELINE: TimelineEvent[] = [
   {
     id: 'tl4',
     year: '2026',
-    title: 'Velmont Abogados',
+    title: 'Pilar Legal',
     description:
       'Marca unificada y presencia digital para consultas en Córdoba y videollamada (sitio demo).',
   },

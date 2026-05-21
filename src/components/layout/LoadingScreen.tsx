@@ -81,10 +81,10 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
         ref={logo}
         className="font-display text-4xl tracking-[0.35em] text-gold sm:text-5xl"
       >
-        V&C
+        PL
       </div>
       <p className="mt-4 text-xs uppercase tracking-[0.45em] text-slate">
-        Velmont & Crown
+        Pilar Legal
       </p>
       <div className="mt-10 h-px w-48 overflow-hidden bg-carbon-raised">
         <div
