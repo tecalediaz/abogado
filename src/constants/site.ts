@@ -1,12 +1,13 @@
 export const SITE = {
-  name: 'Velmont & Crown Attorneys',
-  shortName: 'Velmont & Crown',
+  name: 'Velmont Abogados',
+  shortName: 'Velmont',
   tagline: 'Defendemos lo irreversible con precisión absoluta.',
   description:
-    'Bufete internacional de derecho corporativo, fusiones y adquisiciones, arbitraje comercial y cumplimiento regulatorio. Presencia en Nueva York, Londres, Zúrich y Madrid.',
-  founded: '1987',
-  email: 'confidencial@velmontcrown.com',
-  phoneGlobal: '+1 (212) 555-0148',
+    'Estudio unipersonal en Córdoba, Argentina. Juicios comerciales, contratos y cobranzas para empresas, comerciantes y profesionales que necesitan claridad antes de ir al tribunal.',
+  founded: '2009',
+  location: 'Córdoba, Argentina',
+  email: 'consultas@velmontabogados.com.ar',
+  phoneGlobal: '+54 351 555-0198',
   disclaimer:
-    'Este sitio web es una demostración ficticia. Velmont & Crown Attorneys no constituye un bufete real. Nada de lo aquí expuesto constituye asesoramiento legal.',
+    'Sitio web de demostración (portfolio). Velmont Abogados es un estudio ficticio. Nada de lo publicado constituye asesoramiento legal ni crea relación abogado-cliente.',
 } as const

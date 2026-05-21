@@ -3,41 +3,41 @@ import type { CaseStudy } from '../types'
 export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'c1',
-    title: 'Carve-out de división de semiconductores',
-    sector: 'Tecnología',
-    jurisdiction: 'EE. UU. · Alemania · Singapur',
-    valueLabel: 'Valor empresarial 4.200 MUSD',
+    title: 'Incumplimiento de contrato de distribución',
+    sector: 'Comercio mayorista',
+    jurisdiction: 'Cámara Comercial · Córdoba',
+    valueLabel: 'Reclamo $ 420 millones (ficticio)',
     summary:
-      'Representamos al vendedor en la segregación operativa y propiedad intelectual de una división de diseño de chips, con cierre coordinado ante CFIUS y el Ministerio alemán de Economía.',
+      'Representamos a una distribuidora regional frente al incumplimiento de entregas y facturación duplicada por parte de un proveedor nacional. Se discutieron daños emergentes y lucro cesante.',
     outcome:
-      'Cierre en 11 meses sin remedios estructurales; earn-out parcialmente acelerado por hitos de fabricación.',
+      'Sentencia favorable con reducción parcial de la condena por un cruce de facturas; acuerdo de pago en cuotas sobre el saldo ejecutado.',
     imageUrl:
-      'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80',
+      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=80',
   },
   {
     id: 'c2',
-    title: 'Arbitraje ICC por contrato EPC',
-    sector: 'Infraestructura',
-    jurisdiction: 'París (sede arbitral)',
-    valueLabel: 'Controversia 890 MUSD',
+    title: 'Disolución de sociedad y cuentas de administración',
+    sector: 'Sociedad comercial',
+    jurisdiction: 'Trib. Comercial Nº 5 · Córdoba',
+    valueLabel: 'Controversia societaria (ficticio)',
     summary:
-      'Defensa de consorcio constructor en reclamaciones por fuerza mayor prolongada y rediseño geotécnico.',
+      'Defensa de socio minoritario en sociedad de servicios: pedido de rendición de cuentas, exclusión de libros y distribución de utilidades retenidas.',
     outcome:
-      'Laudo parcial favorable sobre responsabilidad; acuerdo comercial confidencial sobre cronograma y liquidated damages.',
+      'Homologación de liquidación parcial y fijación de indemnización por retención indebida de dividendos; disolución anticipada sin recursos de la contraparte.',
     imageUrl:
-      'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=80',
+      'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80',
   },
   {
     id: 'c3',
-    title: 'Programa MTN y notas vinculadas a sostenibilidad',
-    sector: 'Mercados de capital',
-    jurisdiction: 'Reino Unido · Luxemburgo',
-    valueLabel: 'Programa 6.000 MUSD',
+    title: 'Ejecución de pagarés y medidas cautelares',
+    sector: 'Crédito comercial',
+    jurisdiction: 'Juzgado de Primera Instancia · Córdoba',
+    valueLabel: 'Cartera $ 85 millones (ficticio)',
     summary:
-      'Asesoría al emisor y coordinación con bancos colocadores en tres series con KPIs de carbono intensidad verificados.',
+      'Juicio ejecutivo por cartera de pagarés de una empresa de logística contra deudores morosos, con pedido de inhibición general y embargo preventivo de cuentas.',
     outcome:
-      'Primera emisión sobresuscrita 2,4 veces; spread ajustado en series posteriores por mejora de ratings ESG.',
+      'Ejecución total en dos de tres deudores en menos de 14 meses; tercero acordó refinanciación con garantía prendaria.',
     imageUrl:
-      'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80',
+      'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&q=80',
   },
 ]

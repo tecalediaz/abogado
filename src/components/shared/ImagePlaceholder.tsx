@@ -35,7 +35,7 @@ export function ImagePlaceholder({
         className="pointer-events-none absolute inset-0 mix-blend-soft-light"
         style={{
           background:
-            'linear-gradient(145deg, rgba(142,115,68,0.14), transparent 45%, rgba(28,36,51,0.32))',
+            'linear-gradient(145deg, rgba(138,112,64,0.16), transparent 45%, rgba(28,24,18,0.22))',
         }}
       />
     </div>

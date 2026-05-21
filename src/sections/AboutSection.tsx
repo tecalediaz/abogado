@@ -19,9 +19,9 @@ export function AboutSection() {
       <div className="container-vc">
         <SectionHeading
           titleId="estudio-heading"
-          eyebrow="Desde 1987"
-          title="Un estudio diseñado para decisiones irreversibles."
-          description="Velmont & Crown Attorneys opera como una firma integrada: mismos estándares de calidad en Nueva York, Londres, Zúrich y Madrid. Asesoramos a consejos, fondos soberanos y corporaciones multinacionales en los momentos en los que no hay margen para la improvisación."
+          eyebrow={`Desde ${SITE.founded} · ${SITE.location}`}
+          title="Un abogado, un criterio, cada expediente."
+          description="Velmont Abogados es un estudio unipersonal en Córdoba orientado a juicios comerciales. Atendemos empresas, comerciantes y profesionales con conflictos contractuales, societarios o de cobranza — con estrategia clara y contacto directo con quien litiga."
           icon={Landmark}
         />
 

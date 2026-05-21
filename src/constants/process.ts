@@ -3,32 +3,26 @@ import type { ProcessStep } from '../types'
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     id: 'p1',
-    title: 'Diagnóstico y blindaje',
+    title: 'Consulta y diagnóstico',
     description:
-      'Mapeo de riesgos legales, regulatorios y reputacionales. Acuerdo de confidencialidad y definición de objetivos medibles.',
+      'Análisis de contratos, antecedentes y urgencias (prescripción, medidas cautelares). Presupuesto ficticio por escrito con alcance y etapas.',
   },
   {
     id: 'p2',
-    title: 'Estrategia y narrativa',
+    title: 'Estrategia y vía elegida',
     description:
-      'Diseño de la tesis jurídica y del relato para comité, regulador o contraparte. Simulacros de Q&A cuando el contexto lo exige.',
+      'Definimos si conviene negociar, mediar o demandar. Armamos la narrativa probatoria y el calendario procesal estimado.',
   },
   {
     id: 'p3',
-    title: 'Ejecución documental',
+    title: 'Actuación judicial',
     description:
-      'Producción paralela de workstreams con control de versiones, checklist de cierre y responsables únicos por paquete.',
+      'Presentación de escritos, seguimiento de pericias, audiencias y contradicción de la defensa adversa.',
   },
   {
     id: 'p4',
-    title: 'Cierre y post-cierre',
+    title: 'Ejecución y cierre',
     description:
-      'Coordinación de firma y filing, seguimiento de condiciones suspensivas y plan de integración legal a 90 días.',
-  },
-  {
-    id: 'p5',
-    title: 'Inteligencia continua',
-    description:
-      'Informes trimestrales de jurisprudencia y regulatorios relevantes para su sector, con sesiones de actualización opcionales.',
+      'Sentencia, homologación de acuerdos, ejecución de condena o cobro de laudo. Informe final al cliente.',
   },
 ]

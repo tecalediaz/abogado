@@ -4,25 +4,25 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 't1',
     quote:
-      'Velmont & Crown no solo redacta contratos: ensaya el litigio antes de que exista. Eso cambió nuestra postura frente al consejo y frente al mercado.',
-    author: 'Catherine Meyer-Linden',
-    role: 'Directora financiera',
-    company: 'Grupo Helvetic Rail Components',
+      'Nos representó en un conflicto con un proveedor clave. Entendió el negocio desde la primera reunión y cerró con un acuerdo ejecutable, no solo con un fallo bonito.',
+    author: 'Martín Schreiber',
+    role: 'Gerente general',
+    company: 'Distribuidora Schreiber S.A. (ficticio)',
   },
   {
     id: 't2',
     quote:
-      'En una operación en cuatro países con ventanas regulatorias estrechas, el equipo fue el único que hablaba un idioma común: el de la ejecución impecable.',
-    author: 'Roberto Ibarra',
-    role: 'CEO',
-    company: 'Andes DeepTech Ventures',
+      'Cuando mi socio quiso salir de la empresa, Elena ordenó documentación, cuentas y negociación. Evitamos un juicio largo y costoso.',
+    author: 'Carolina Méndez',
+    role: 'Socia fundadora',
+    company: 'Méndez & Asociados Servicios (ficticio)',
   },
   {
     id: 't3',
     quote:
-      'La claridad de su memorando de riesgos —sin alarmismo— nos permitió tomar decisiones de comité con confianza absoluta.',
-    author: 'Dr. Hannah Weiss',
-    role: 'Presidenta del comité de auditoría',
-    company: 'Nordlicht Biopharma AG',
+      'Recuperamos deudas que dábamos por perdidas. Los honorarios fueron transparentes desde el presupuesto inicial.',
+    author: 'Jorge Laitano',
+    role: 'Titular',
+    company: 'Transporte Laitano (ficticio)',
   },
 ]

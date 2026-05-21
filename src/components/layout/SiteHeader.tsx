@@ -43,7 +43,7 @@ export function SiteHeader() {
           'pointer-events-auto flex w-full max-w-2xl items-center justify-between gap-3 border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
           scrolled
             ? 'mt-3 max-w-xl rounded-full border-gold/25 bg-[var(--glass-bg)] px-3.5 py-2 shadow-[var(--glass-shadow)] backdrop-blur-xl sm:max-w-2xl sm:px-4'
-            : 'mt-5 max-w-2xl rounded-full border-ivory/10 bg-[var(--glass-bg)] px-5 py-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:px-6 sm:py-4',
+            : 'mt-5 max-w-2xl rounded-full border-ivory/10 bg-[var(--glass-bg)] px-5 py-3.5 shadow-[var(--header-shadow)] backdrop-blur-xl sm:px-6 sm:py-4',
         )}
       >
         <a

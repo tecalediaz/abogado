@@ -71,7 +71,7 @@ export function PracticeAreasSection() {
                   type="button"
                   data-cursor="magnetic"
                   onClick={() => openArea(area)}
-                  className="group flex h-full w-full flex-col rounded-xl border border-faint bg-pearl/80 p-6 text-left shadow-[0_0_0_1px_rgba(201,169,98,0)] transition-all duration-500 hover:-translate-y-1 hover:border-gold/25 hover:shadow-[0_20px_60px_rgba(28,36,51,0.12)]"
+                  className="group flex h-full w-full flex-col rounded-xl border border-faint bg-pearl/80 p-6 text-left shadow-[0_0_0_1px_rgba(138,112,64,0)] transition-all duration-500 hover:-translate-y-1 hover:border-gold/25 hover:shadow-[var(--elevated-shadow)]"
                 >
                   <Icon className="h-5 w-5 text-gold transition-transform duration-500 group-hover:scale-110" />
                   <h3 className="mt-5 font-display text-xl text-ivory group-hover:text-gold">

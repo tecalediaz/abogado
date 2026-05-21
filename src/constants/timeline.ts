@@ -3,44 +3,30 @@ import type { TimelineEvent } from '../types'
 export const FIRM_TIMELINE: TimelineEvent[] = [
   {
     id: 'tl1',
-    year: '1987',
-    title: 'Fundación en Londres',
+    year: '2009',
+    title: 'Apertura en Córdoba',
     description:
-      'Elena Velmont y un núcleo de litigadores corporativos crean el estudio con un mandato: precisión sin teatralidad.',
+      'Elena Velmont abre el estudio con foco exclusivo en derecho comercial y contencioso empresarial local.',
   },
   {
     id: 'tl2',
-    year: '1996',
-    title: 'Apertura de Nueva York',
+    year: '2014',
+    title: 'Primeras causas de cobranza masiva',
     description:
-      'Primera oficina en Wall Street para servir fusiones transatlánticas y emisiones bajo jurisdicción SEC.',
+      'Desarrollo de protocolos para carteras de crédito comercial de pymes del interior cordobés.',
   },
   {
     id: 'tl3',
-    year: '2008',
-    title: 'Integración con Crown LLP',
+    year: '2019',
+    title: 'Conflictos societarios recurrentes',
     description:
-      'Fusión estratégica que incorpora profundidad en arbitraje internacional y patrimonio privado.',
+      'Consolidación en disoluciones, rendición de cuentas y salidas de socios en sociedades de servicios.',
   },
   {
     id: 'tl4',
-    year: '2015',
-    title: 'Hub de Zúrich',
-    description:
-      'Centro de operaciones para family offices y estructuras patrimoniales multigeneracionales.',
-  },
-  {
-    id: 'tl5',
-    year: '2021',
-    title: 'Madrid · Puerta de LATAM',
-    description:
-      'Oficina ibérica para puentes regulatorios entre UE, Reino Unido y mercados latinoamericanos.',
-  },
-  {
-    id: 'tl6',
     year: '2026',
-    title: 'Velmont & Crown Attorneys',
+    title: 'Velmont Abogados',
     description:
-      'Marca unificada con práctica integrada: mismo estándar de excelencia en cuatro ciudades nodales.',
+      'Marca unificada y presencia digital para consultas en Córdoba y videollamada (sitio demo).',
   },
 ]

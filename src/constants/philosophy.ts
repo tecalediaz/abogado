@@ -3,26 +3,26 @@ import type { PhilosophyPillar } from '../types'
 export const PHILOSOPHY_PILLARS: PhilosophyPillar[] = [
   {
     id: 'ph1',
-    title: 'Silencio operativo',
+    title: 'Claridad desde el primer encuentro',
     description:
-      'La autoridad no necesita volumen. Nuestros escritos y comparecencias están calibrados para persuadir a quien decide, no para impresionar galerías.',
+      'Explicamos escenarios, costos estimados y plazos procesales sin tecnicismos innecesarios. El cliente decide con información, no con sorpresas.',
   },
   {
     id: 'ph2',
-    title: 'Anticipación forense',
+    title: 'Estrategia antes del escrito',
     description:
-      'Cada transacción se diseña pensando en el litigio que podría no ocurrir si el contrato hace bien su trabajo la primera vez.',
+      'Cada demanda o defensa se diseña pensando en la prueba disponible, la contraparte y el juez que entiende el asunto — no solo en citar doctrina.',
   },
   {
     id: 'ph3',
-    title: 'Excelencia sin fricción',
+    title: 'Un solo interlocutor',
     description:
-      'Equipos compactos de alto nivel. Sin capas innecesarias: los socios firman lo que estrategian.',
+      'Quien asesora en la consulta es quien firma los escritos y va a audiencia. Sin rotación de equipos ni capas que encarezcan el trámite.',
   },
 ]
 
 export const FOUNDER_QUOTE = {
-  text: 'Un cliente no compra horas; compra juicio bajo incertidumbre. Nuestra obligación es reducir esa incertidumbre con trabajo invisiblemente exhaustivo.',
-  author: 'Elena Velmont',
-  role: 'Socia directora',
+  text: 'Un juicio comercial no se gana con adornos: se gana con hechos bien narrados, plazos cumplidos y una estrategia que el tribunal puede seguir.',
+  author: 'Dra. Elena Velmont',
+  role: 'Abogada · Velmont Abogados',
 }

@@ -2,75 +2,30 @@ import type { PracticeArea } from '../types'
 
 export const PRACTICE_AREAS: PracticeArea[] = [
   {
-    id: 'ma',
-    title: 'Fusiones y adquisiciones',
+    id: 'litigio',
+    title: 'Juicios comerciales',
     shortDescription:
-      'Operaciones transfronterizas, carve-outs y reestructuraciones de alto valor.',
+      'Incumplimientos contractuales, daños y perjuicios, responsabilidad entre socios y conflictos entre proveedores y clientes.',
     longDescription:
-      'Diseñamos estructuras de M&A resilientes ante reguladores en múltiples jurisdicciones, con énfasis en due diligence predictiva, covenant engineering y cierre simultáneo en mercados volátiles.',
-    icon: 'merge',
-  },
-  {
-    id: 'litigation',
-    title: 'Litigio y arbitraje',
-    shortDescription:
-      'Controversias complejas ante tribunales civiles y cortes arbitrales ICC, LCIA y SIAC.',
-    longDescription:
-      'Equipos híbridos de litigio y transaccional que anticipan la narrativa probatoria desde la fase precontenciosa, minimizando exposición reputacional y maximizando posiciones de negociación.',
+      'Representación integral ante tribunales civiles y comerciales de Córdoba y el interior: redacción de demandas y contestaciones, medidas cautelares, pericias contables, audiencias y ejecución de sentencias. Trabajamos con una tesis clara desde el primer escrito.',
     icon: 'gavel',
   },
   {
-    id: 'capital',
-    title: 'Mercados de capital',
+    id: 'contratos',
+    title: 'Contratos y prevención',
     shortDescription:
-      'Emisiones de deuda y equity, programas MTN y notas vinculadas a sostenibilidad.',
+      'Redacción, revisión y renegociación de contratos comerciales antes de que el conflicto escale.',
     longDescription:
-      'Asesoramos a emisores institucionales y bancos colocadores en ofertas registradas y privadas, con foco en disclosure preciso y coordinación con agencias calificadoras.',
+      'Contratos de suministro, distribución, prestación de servicios, alquileres comerciales y acuerdos entre socios. Identificamos cláusulas de riesgo, plazos, garantías y mecanismos de resolución de disputas adaptados al mercado local.',
+    icon: 'merge',
+  },
+  {
+    id: 'cobranzas',
+    title: 'Cobranzas y ejecuciones',
+    shortDescription:
+      'Gestión de deuda comercial, títulos ejecutivos, mediación prejudicial y ejecución de laudos.',
+    longDescription:
+      'Estrategias de cobro extrajudicial y judicial: cartas documento, medidas prejudiciales, juicios ejecutivos y seguimiento de embargos. Priorizamos recuperar el crédito con costos previsibles y plazos realistas.',
     icon: 'trending-up',
-  },
-  {
-    id: 'regulatory',
-    title: 'Cumplimiento y regulatorio',
-    shortDescription:
-      'AML, sanciones internacionales, gobierno corporativo y respuesta a inspecciones.',
-    longDescription:
-      'Programas de cumplimiento adaptados a matriz de riesgo sectorial, incluyendo mapas de exposición geográfica, políticas de terceros y simulacros de entrevista con supervisores.',
-    icon: 'shield-check',
-  },
-  {
-    id: 'private',
-    title: 'Patrimonio privado y family office',
-    shortDescription:
-      'Estructuras patrimoniales, sucesiones internacionales y vehículos de inversión alternativa.',
-    longDescription:
-      'Confidencialidad absoluta, gobernanza intergeneracional y alineación fiscal en coordinación con asesores locales de confianza del cliente.',
-    icon: 'landmark',
-  },
-  {
-    id: 'tech',
-    title: 'Tecnología y propiedad intelectual',
-    shortDescription:
-      'Licencias SaaS, acuerdos de datos, litigio de patentes y transacciones deep tech.',
-    longDescription:
-      'Negociación de términos de riesgo asimétrico en contratos tecnológicos y defensa de activos IP en litigios donde la velocidad de mercado es crítica.',
-    icon: 'cpu',
-  },
-  {
-    id: 'energy',
-    title: 'Infraestructura y energía',
-    shortDescription:
-      'PPP, financiación de proyectos, transiciones energéticas y contratos EPC.',
-    longDescription:
-      'Modelado contractual para reparto de riesgos entre patrocinadores, banca multilateral y contratistas, con especial sensibilidad a estándares ESG.',
-    icon: 'zap',
-  },
-  {
-    id: 'employment',
-    title: 'Laboral ejecutivo',
-    shortDescription:
-      'Contratos de alta dirección, salidas coordinadas y planes de incentivos transnacionales.',
-    longDescription:
-      'Acompañamos comités de remuneración y equipos de people en reestructuraciones sensibles, con protocolos de comunicación interna y externa.',
-    icon: 'users',
   },
 ]

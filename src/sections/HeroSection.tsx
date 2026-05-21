@@ -69,7 +69,7 @@ export function HeroSection() {
           >
             <span className="block overflow-hidden">
               <span className="block" data-hero-line>
-                Defendemos lo irreversible
+                Cuando el negocio entra en conflicto
               </span>
             </span>
             <span className="block overflow-hidden">
@@ -95,7 +95,7 @@ export function HeroSection() {
             size="lg"
             onClick={() => scrollTo('#contacto')}
           >
-            Solicitar audiencia
+            Agendar consulta
           </MagneticButton>
           <MagneticButton
             size="lg"

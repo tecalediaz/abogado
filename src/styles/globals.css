@@ -42,82 +42,100 @@
   }
 }
 
-/* Pergamino frío (light) */
+/*
+ * Manuscrito (light)
+ * Espejo del dark: fondos claros cálidos (nunca #fff), texto espresso legible,
+ * oro #8a7040 solo en acentos — mismo rol que en el hero.
+ */
 :root {
   color-scheme: light;
-  --vc-void: #eceef1;
-  --vc-carbon: #e2e5ea;
-  --vc-carbon-raised: #d4d8e0;
-  --vc-slate: #5a6478;
-  --vc-ivory: #1c2433;
-  --vc-pearl: #f6f7f9;
-  --vc-gold: #8e7344;
-  --vc-gold-dim: #6b5638;
 
-  --background: #eceef1;
-  --foreground: #1c2433;
-  --card: #e2e5ea;
-  --card-foreground: #1c2433;
-  --popover: #f6f7f9;
-  --popover-foreground: #1c2433;
-  --primary: #8e7344;
-  --primary-foreground: #f6f7f9;
-  --secondary: #d4d8e0;
-  --secondary-foreground: #1c2433;
-  --muted: #e2e5ea;
-  --muted-foreground: #5a6478;
-  --accent: #d4d8e0;
-  --accent-foreground: #8e7344;
+  --vc-gold: #8a7040;
+  --vc-gold-dim: #6e5a34;
+
+  --vc-void: #e4dcd0;
+  --vc-carbon: #d8cfc0;
+  --vc-carbon-raised: #cbc1ae;
+  --vc-pearl: #eee8db;
+
+  --vc-ivory: #1c1812;
+  --vc-slate: #5e5649;
+
+  --background: var(--vc-void);
+  --foreground: var(--vc-ivory);
+  --card: var(--vc-carbon);
+  --card-foreground: var(--vc-ivory);
+  --popover: var(--vc-pearl);
+  --popover-foreground: var(--vc-ivory);
+  --primary: var(--vc-gold);
+  --primary-foreground: var(--vc-ivory);
+  --secondary: var(--vc-carbon-raised);
+  --secondary-foreground: var(--vc-ivory);
+  --muted: var(--vc-carbon);
+  --muted-foreground: var(--vc-slate);
+  --accent: var(--vc-carbon-raised);
+  --accent-foreground: var(--vc-gold);
   --destructive: oklch(0.55 0.2 25);
-  --border: rgba(28, 36, 51, 0.12);
-  --input: rgba(28, 36, 51, 0.14);
-  --ring: #8e7344;
+  --border: rgba(28, 24, 18, 0.14);
+  --input: rgba(28, 24, 18, 0.16);
+  --ring: var(--vc-gold);
   --radius: 0.5rem;
 
-  --glass-bg: rgba(246, 247, 249, 0.72);
-  --glass-border: rgba(28, 36, 51, 0.08);
-  --glass-shadow: 0 4px 24px rgba(28, 36, 51, 0.06);
-  --border-faint-color: rgba(28, 36, 51, 0.08);
-  --gold-line-color: rgba(142, 115, 68, 0.28);
+  --glass-bg: rgba(238, 232, 219, 0.8);
+  --glass-border: rgba(138, 112, 64, 0.2);
+  --glass-shadow: 0 4px 24px rgba(28, 24, 18, 0.08);
+  --header-shadow: 0 12px 40px rgba(28, 24, 18, 0.1);
+  --elevated-shadow: 0 20px 48px rgba(28, 24, 18, 0.1);
+  --border-faint-color: rgba(28, 24, 18, 0.09);
+  --gold-line-color: rgba(138, 112, 64, 0.32);
 }
 
-/* Quiet Authority (dark) */
+/*
+ * Noche cálida (dark)
+ * Espejo de Manuscrito: carbón umber (nunca #000), capas ascendentes,
+ * texto marfil, oro #c6a45c en acentos.
+ */
 .dark {
   color-scheme: dark;
-  --vc-void: #050506;
-  --vc-carbon: #0c0c0e;
-  --vc-carbon-raised: #141416;
-  --vc-slate: #8b919f;
-  --vc-ivory: #ebe8e2;
-  --vc-pearl: #101012;
-  --vc-gold: #c9a962;
+
+  --vc-gold: #c6a45c;
   --vc-gold-dim: #9a7d42;
 
-  --background: #050506;
-  --foreground: #ebe8e2;
-  --card: #0c0c0e;
-  --card-foreground: #ebe8e2;
-  --popover: #101012;
-  --popover-foreground: #ebe8e2;
-  --primary: #c9a962;
-  --primary-foreground: #050506;
-  --secondary: #141416;
-  --secondary-foreground: #ebe8e2;
-  --muted: #0c0c0e;
-  --muted-foreground: #8b919f;
-  --accent: #141416;
-  --accent-foreground: #c9a962;
+  --vc-void: #1e1c18;
+  --vc-carbon: #282522;
+  --vc-carbon-raised: #32302a;
+  --vc-pearl: #3c3832;
+
+  --vc-ivory: #ebe6dc;
+  --vc-slate: #a39b8c;
+
+  --background: var(--vc-void);
+  --foreground: var(--vc-ivory);
+  --card: var(--vc-carbon);
+  --card-foreground: var(--vc-ivory);
+  --popover: var(--vc-pearl);
+  --popover-foreground: var(--vc-ivory);
+  --primary: var(--vc-gold);
+  --primary-foreground: var(--vc-void);
+  --secondary: var(--vc-carbon-raised);
+  --secondary-foreground: var(--vc-ivory);
+  --muted: var(--vc-carbon);
+  --muted-foreground: var(--vc-slate);
+  --accent: var(--vc-carbon-raised);
+  --accent-foreground: var(--vc-gold);
   --destructive: oklch(0.55 0.2 25);
-  --border: rgba(235, 232, 226, 0.1);
-  --input: rgba(235, 232, 226, 0.12);
-  --ring: #c9a962;
+  --border: rgba(235, 228, 216, 0.12);
+  --input: rgba(235, 228, 216, 0.14);
+  --ring: var(--vc-gold);
   --radius: 0.5rem;
 
-  --glass-bg: rgba(12, 12, 14, 0.82);
-  --glass-border: rgba(201, 169, 98, 0.12);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
-  --border-faint-color: rgba(235, 232, 226, 0.08);
-  --gold-line-color: rgba(201, 169, 98, 0.28);
+  --glass-bg: rgba(40, 37, 34, 0.82);
+  --glass-border: rgba(198, 164, 92, 0.18);
+  --glass-shadow: 0 8px 32px rgba(8, 6, 4, 0.35);
+  --header-shadow: 0 12px 40px rgba(8, 6, 4, 0.28);
+  --elevated-shadow: 0 20px 48px rgba(8, 6, 4, 0.32);
+  --border-faint-color: rgba(235, 228, 216, 0.08);
+  --gold-line-color: rgba(198, 164, 92, 0.3);
 }
 
 @layer base {
