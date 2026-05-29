@@ -15,12 +15,12 @@ export function useSmoothScrollTo() {
       if (lenis) {
         lenis.scrollTo(el, {
           offset: -HEADER_OFFSET,
-          duration: 1.1,
+          immediate: true,
         })
       } else {
         const top =
           el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET
-        window.scrollTo({ top, behavior: 'smooth' })
+        window.scrollTo({ top, behavior: 'auto' })
       }
     },
     [lenis],

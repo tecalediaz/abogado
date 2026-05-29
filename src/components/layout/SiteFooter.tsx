@@ -1,10 +1,9 @@
 import { NAV_ITEMS } from '../../constants/navigation'
 import { SITE } from '../../constants/site'
+import { useSmoothScrollTo } from '../../hooks/useSmoothScrollTo'
 
 export function SiteFooter() {
-  const scrollTo = (href: string) => {
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
-  }
+  const scrollTo = useSmoothScrollTo()
 
   return (
     <footer className="border-t border-vc-border bg-vc-primary py-12 text-vc-on-primary">

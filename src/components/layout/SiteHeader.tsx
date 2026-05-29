@@ -1,6 +1,7 @@
 import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
 
+import { useSmoothScrollTo } from '../../hooks/useSmoothScrollTo'
 import { SiteLogo } from '../shared/SiteLogo'
 import { ThemeToggle } from '../shared/ThemeToggle'
 import { NAV_ITEMS } from '../../constants/navigation'
@@ -12,11 +13,12 @@ const CONTACT = NAV_ITEMS.find((item) => item.id === 'contacto')
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
+  const scrollToSection = useSmoothScrollTo()
   const phoneHref = `tel:${SITE.phone.replace(/\s/g, '')}`
 
   const scrollTo = (href: string) => {
     setOpen(false)
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+    scrollToSection(href)
   }
 
   return (
