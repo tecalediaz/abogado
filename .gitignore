@@ -1,3 +1,16 @@
+# Dependencies
+node_modules
+
+# Build
+dist
+dist-ssr
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
 # Logs
 logs
 *.log
@@ -7,18 +20,30 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Local overrides
 *.local
 
-# Editor directories and files
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
 .vscode/*
 !.vscode/extensions.json
 .idea
-.DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+# Tests / coverage
+coverage
+
+# Cursor & agent tooling (local; no forma parte del sitio)
+.agents/
+skills-lock.json
+.cursor/templates/
+
+# Clones o herramientas auxiliares en la raíz
+spec-kit/
