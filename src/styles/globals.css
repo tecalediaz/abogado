@@ -45,6 +45,10 @@
     outline-offset: 3px;
   }
 
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -67,15 +71,15 @@
 }
 
 @utility btn-urgencia {
-  @apply inline-flex items-center justify-center bg-urgencia px-6 py-3 text-[0.9375rem] font-medium tracking-[0.02em] text-white transition-colors duration-300 hover:bg-urgencia-hover;
+  @apply inline-flex cursor-pointer items-center justify-center bg-urgencia px-6 py-3 text-[0.9375rem] font-medium tracking-[0.02em] text-white transition-colors duration-300 hover:bg-urgencia-hover;
 }
 
 @utility btn-marino {
-  @apply inline-flex items-center justify-center bg-marino px-6 py-3 text-[0.9375rem] font-medium tracking-[0.02em] text-white transition-colors duration-300 hover:bg-marino-2;
+  @apply inline-flex cursor-pointer items-center justify-center bg-marino px-6 py-3 text-[0.9375rem] font-medium tracking-[0.02em] text-white transition-colors duration-300 hover:bg-marino-2;
 }
 
 @utility btn-contorno {
-  @apply inline-flex items-center justify-center border border-marino px-6 py-3 text-[0.9375rem] font-medium tracking-[0.02em] text-marino transition-colors duration-300 hover:bg-marino hover:text-white;
+  @apply inline-flex cursor-pointer items-center justify-center border border-marino px-6 py-3 text-[0.9375rem] font-medium tracking-[0.02em] text-marino transition-colors duration-300 hover:bg-marino hover:text-white;
 }
 
 @utility copete {
@@ -102,4 +106,112 @@
 html.reduce-motion [data-reveal] {
   opacity: 1;
   transform: none;
+}
+
+.transicion-compacto {
+  transition-property: height, padding, font-size, gap, top, opacity, visibility,
+    background-color, color, border-color;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.reduce-motion .transicion-compacto {
+  transition-duration: 0.01ms;
+}
+
+.bg-urgencia a {
+  cursor: pointer;
+}
+
+[data-compacto] header .btn-urgencia {
+  padding-inline: 1rem;
+  padding-block: 0.375rem;
+  font-size: 0.8125rem;
+}
+
+.aviso-titulo {
+  font-family: Outfit, var(--font-sans);
+  letter-spacing: -0.03em;
+  line-height: 1.22;
+}
+
+.aviso-vidrio {
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 1.75rem;
+  background:
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0.16) 42%,
+      rgba(255, 255, 255, 0.08) 100%
+    );
+  box-shadow:
+    0 24px 64px rgba(10, 13, 20, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 1px 0 0 rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(22px) saturate(190%) brightness(1.08);
+  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.08);
+}
+
+.aviso-capa-in .aviso-velo {
+  animation: aviso-velo-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aviso-capa-out .aviso-velo {
+  animation: aviso-velo-out 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aviso-capa-in .aviso-vidrio {
+  animation: aviso-vidrio-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aviso-capa-out .aviso-vidrio {
+  animation: aviso-vidrio-out 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aviso-velo-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes aviso-velo-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes aviso-vidrio-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes aviso-vidrio-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+html.reduce-motion .aviso-capa-in .aviso-velo,
+html.reduce-motion .aviso-capa-out .aviso-velo,
+html.reduce-motion .aviso-capa-in .aviso-vidrio,
+html.reduce-motion .aviso-capa-out .aviso-vidrio {
+  animation: none;
 }

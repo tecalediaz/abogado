@@ -27,7 +27,7 @@ export function Hero() {
           <img
             src={hero.retrato}
             alt={hero.retratoAlt}
-            className="relative z-10 aspect-[4/5] w-full object-cover object-[center_18%]"
+            className="relative z-10 aspect-[4/5] w-full object-cover object-[center_12%]"
             width={720}
             height={900}
             fetchPriority="high"

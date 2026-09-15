@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Abogado } from './site/Abogado'
 import { Animaciones } from './site/Animaciones'
 import { AvisoDemo } from './site/AvisoDemo'
@@ -12,7 +13,26 @@ import { Orientacion } from './site/Orientacion'
 import { Proceso } from './site/Proceso'
 import { VolverArriba } from './site/VolverArriba'
 
+const UMBRAL_COMPACTO = 16
+
+function useBarrasCompactas() {
+  const [compacto, setCompacto] = useState(
+    () => typeof window !== 'undefined' && window.scrollY > UMBRAL_COMPACTO,
+  )
+
+  useEffect(() => {
+    const onScroll = () => setCompacto(window.scrollY > UMBRAL_COMPACTO)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  return compacto
+}
+
 export default function App() {
+  const compacto = useBarrasCompactas()
+
   return (
     <div>
       <a
@@ -22,9 +42,9 @@ export default function App() {
         Ir al contenido principal
       </a>
       <Animaciones />
-      <div className="sticky top-0 z-50">
-        <BarraUrgencia />
-        <Header />
+      <div className="sticky top-0 z-50" data-compacto={compacto || undefined}>
+        <BarraUrgencia compacto={compacto} />
+        <Header compacto={compacto} />
       </div>
       <main>
         <Hero />

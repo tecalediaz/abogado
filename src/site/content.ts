@@ -50,8 +50,8 @@ export const hero = {
     'Atención directa del abogado, a pasos de la Corte de Apelaciones. Si hay una detención en curso, llame ahora.',
   ctaUrgencia: 'Llamar ahora',
   ctaConsulta: 'Consultar',
-  retrato: '/perfil-machton.png',
-  retratoAlt: 'Ramiro Machton en su estudio de Valparaíso',
+  retrato: '/ramiro.png',
+  retratoAlt: 'Ramiro Machton en tribunal',
   pieFoto: 'Ramiro Machton · Cochrane 743',
 } as const
 
@@ -195,9 +195,9 @@ export const contacto = {
     enviar: 'Enviar consulta',
   },
   modal: {
-    titulo: 'Página demo de un cliente real de tecAlediaz',
-    cuerpo:
-      'Llamar, WhatsApp y el formulario no contactan al estudio. Este sitio es una demostración del trabajo de tecAlediaz.',
+    logo: '/logo1negro.svg',
+    logoAlt: 'tecAlediaz',
+    titulo: 'Página demo de un cliente real',
     cta: 'tecalediaz.com',
     ctaHref: 'https://tecalediaz.com',
     cerrar: 'Entendido',
