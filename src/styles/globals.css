@@ -1,47 +1,47 @@
 @import "tailwindcss";
 
 /*
-  Ramiro Machton — sistema editorial oscuro
-  Tinta cálida + papel envejecido + bronce. Un solo tema.
+  Machton — Plaza Justicia
+  Niebla de puerto + piedra de plaza + marino del traje.
+  El rojo de la corbata solo marca urgencia.
 */
 
 @theme {
-  --font-display: "Besley", Georgia, "Times New Roman", serif;
-  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+  --font-sans: "Figtree", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Ibarra Real Nova", "Ibarra Real Nova", Georgia, "Times New Roman", serif;
 
-  --color-tinta: #141210;
-  --color-tinta-2: #1b1815;
-  --color-tinta-3: #242019;
-  --color-papel: #e9e2d3;
-  --color-papel-dim: #a29a87;
-  --color-bronce: #b4854d;
-  --color-bronce-vivo: #d2a468;
-  --color-linea: #332e26;
-  --color-error: #c0554a;
-
-  --radius-sm: 2px;
+  --color-niebla: #f3f5f7;
+  --color-piedra: #d5dce3;
+  --color-linea: #d5dce3;
+  --color-marino: #1a2744;
+  --color-marino-2: #243556;
+  --color-carbon: #1c2128;
+  --color-carbon-suave: #3d4654;
+  --color-gris: #5c6570;
+  --color-urgencia: #b4232c;
+  --color-urgencia-hover: #961d25;
+  --color-error: #b4232c;
 }
 
 @layer base {
   html {
-    color-scheme: dark;
-    scroll-behavior: auto;
+    color-scheme: only light;
+    scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-tinta font-sans text-papel antialiased;
+    @apply bg-niebla font-sans text-carbon antialiased;
     font-size: 1.0625rem;
     line-height: 1.65;
   }
 
   ::selection {
-    background: var(--color-bronce);
-    color: var(--color-tinta);
+    background: var(--color-marino);
+    color: #fff;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-bronce-vivo);
+    outline: 2px solid var(--color-marino);
     outline-offset: 3px;
   }
 
@@ -53,90 +53,53 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-/* Contenedor editorial */
-@utility container-rb {
+@utility container-mv {
   width: 100%;
-  max-width: 78rem;
+  max-width: 76rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  padding-inline: clamp(1.25rem, 4.5vw, 3.5rem);
 }
 
-/* Etiqueta tipo carátula de expediente — firma visual del sitio */
-@utility caratula {
-  @apply font-mono text-[0.6875rem] font-medium uppercase tracking-[0.22em] text-bronce;
+@utility btn-urgencia {
+  @apply inline-flex items-center justify-center bg-urgencia px-6 py-3 text-[0.9375rem] font-medium tracking-[0.02em] text-white transition-colors duration-300 hover:bg-urgencia-hover;
 }
 
-@utility btn-bronce {
-  @apply inline-flex items-center gap-3 border border-bronce px-7 py-4 font-mono text-xs font-medium uppercase tracking-[0.18em] text-bronce-vivo transition-colors duration-300 hover:bg-bronce hover:text-tinta;
+@utility btn-marino {
+  @apply inline-flex items-center justify-center bg-marino px-6 py-3 text-[0.9375rem] font-medium tracking-[0.02em] text-white transition-colors duration-300 hover:bg-marino-2;
 }
 
-@utility btn-fantasma {
-  @apply inline-flex items-center gap-3 border border-linea px-7 py-4 font-mono text-xs font-medium uppercase tracking-[0.18em] text-papel-dim transition-colors duration-300 hover:border-papel-dim hover:text-papel;
+@utility btn-contorno {
+  @apply inline-flex items-center justify-center border border-marino px-6 py-3 text-[0.9375rem] font-medium tracking-[0.02em] text-marino transition-colors duration-300 hover:bg-marino hover:text-white;
 }
 
-@utility hairline-t {
-  border-top: 1px solid var(--color-linea);
+@utility copete {
+  @apply text-[0.75rem] font-medium uppercase tracking-[0.18em] text-gris;
 }
 
-/* Grano sutil sobre todo el sitio */
-.grain::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+@utility titulo-seccion {
+  @apply font-serif text-[clamp(2rem,4.4vw,3.15rem)] font-medium leading-[1.12] tracking-[-0.02em] text-marino;
 }
 
-/* Retratos en duotono tinta/bronce */
-.duotono {
-  filter: grayscale(1) contrast(1.06) brightness(0.92) sepia(0.32);
-}
-
-/* Ondas del botón de saludo en audio */
-@keyframes onda-audio {
-  0%,
-  100% {
-    transform: scaleY(0.3);
-    opacity: 0.55;
-  }
-  50% {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-}
-
-@keyframes pulso-audio {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(210, 164, 104, 0.35);
-  }
-  50% {
-    box-shadow: 0 0 0 6px rgba(210, 164, 104, 0);
-  }
-}
-
-.onda-barra {
-  animation: onda-audio 0.85s ease-in-out infinite;
-}
-
-.pulso-audio {
-  animation: pulso-audio 1.6s ease-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .onda-barra,
-  .pulso-audio {
-    animation: none;
-  }
-}
-
-/* Estado inicial de reveals (evita flash antes de GSAP) */
-html:not(.reduce-motion) [data-reveal],
-html:not(.reduce-motion) [data-split] {
+[data-reveal] {
   opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.reduce-motion [data-reveal] {
+  opacity: 1;
+  transform: none;
 }

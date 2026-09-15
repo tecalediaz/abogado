@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
+import { mostrarAvisoDemo } from './AvisoDemo'
 import { contacto, site } from './content'
-import { EnvioExitosoModal } from './EnvioExitosoModal'
 
 type Campo = 'nombre' | 'telefono' | 'correo' | 'mensaje' | 'privacidad'
 type Errores = Partial<Record<Campo, string>>
@@ -30,8 +30,6 @@ export function Contacto() {
   const formRef = useRef<HTMLFormElement>(null)
   const [errores, setErrores] = useState<Errores>({})
   const [enviando, setEnviando] = useState(false)
-  const [modalAbierto, setModalAbierto] = useState(false)
-  const [nombreEnviado, setNombreEnviado] = useState('')
 
   const enviar = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -46,15 +44,17 @@ export function Contacto() {
     setErrores({})
     setEnviando(true)
 
-    const nombre = String(form.get('nombre') ?? '').trim()
-
     await new Promise((resolve) => setTimeout(resolve, 1400))
 
     setEnviando(false)
-    setNombreEnviado(nombre)
-    setModalAbierto(true)
     formRef.current?.reset()
+    mostrarAvisoDemo()
   }
+
+  const claseInput = (conError: boolean) =>
+    `mt-2 w-full border bg-white px-4 py-3 text-carbon outline-none transition-colors disabled:opacity-50 ${
+      conError ? 'border-error' : 'border-piedra focus:border-marino'
+    }`
 
   const campo = (
     id: Exclude<Campo, 'privacidad'>,
@@ -64,7 +64,7 @@ export function Contacto() {
     autoComplete: string,
   ) => (
     <div>
-      <label htmlFor={id} className="caratula text-papel-dim">
+      <label htmlFor={id} className="text-[0.75rem] font-medium uppercase tracking-[0.12em] text-gris">
         {label}
       </label>
       <input
@@ -76,9 +76,7 @@ export function Contacto() {
         autoComplete={autoComplete}
         aria-invalid={errores[id] ? true : undefined}
         aria-describedby={errores[id] ? `${id}-error` : undefined}
-        className={`mt-2 w-full border-b bg-transparent pb-3 text-papel outline-none transition-colors disabled:opacity-50 ${
-          errores[id] ? 'border-error' : 'border-linea focus:border-bronce'
-        }`}
+        className={claseInput(Boolean(errores[id]))}
       />
       {errores[id] && (
         <p id={`${id}-error`} className="mt-2 text-sm text-error" role="alert">
@@ -89,62 +87,45 @@ export function Contacto() {
   )
 
   return (
-    <section id="contacto" className="scroll-mt-16 bg-tinta-2">
-      <EnvioExitosoModal
-        abierto={modalAbierto}
-        onCerrar={() => setModalAbierto(false)}
-        nombre={nombreEnviado}
-      />
+    <section id="contacto" className="scroll-mt-[7.5rem] bg-white">
+      <div className="container-mv py-20 md:py-28">
+        <div className="max-w-2xl" data-reveal>
+          <p className="copete">{contacto.copete}</p>
+          <h2 className="titulo-seccion mt-4">{contacto.titulo}</h2>
+          <p className="mt-5 text-carbon-suave">{contacto.intro}</p>
+        </div>
 
-      <div className="container-rb py-20 md:py-28">
-        <p className="caratula" data-reveal>
-          Contacto
-        </p>
-
-        <div className="mt-8 grid grid-cols-1 gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <h2
-              className="font-display text-4xl font-medium leading-tight tracking-tight text-papel md:text-5xl"
-              data-split
-            >
-              Ante una detención, cada hora cuenta.
-            </h2>
-            <p className="mt-6 max-w-md text-papel-dim" data-reveal>
-              {contacto.intro}
-            </p>
-
-            <a
-              href={site.telefonoHref}
-              className="group mt-10 block"
-              data-reveal
-              data-reveal-delay="0.1"
-            >
-              <span className="caratula">Guardia 24 hs</span>
-              <span className="mt-2 block font-display text-[clamp(1.9rem,5vw,3.4rem)] font-medium tracking-tight text-papel transition-colors duration-300 group-hover:text-bronce-vivo">
+        <div className="mt-12 grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <a href={site.telefonoHref} className="group block" data-reveal>
+              <span className="text-[0.75rem] font-medium uppercase tracking-[0.12em] text-urgencia">
+                {site.urgencias}
+              </span>
+              <span className="mt-1 block font-serif text-[clamp(1.75rem,4vw,2.4rem)] text-marino transition-colors group-hover:text-urgencia">
                 {site.telefono}
               </span>
             </a>
 
-            <dl className="mt-12 max-w-md">
+            <dl className="mt-10">
               {[
-                { dt: 'WhatsApp', dd: site.telefono, href: site.whatsappHref },
+                { dt: 'WhatsApp', dd: site.whatsapp, href: site.whatsappHref },
                 { dt: 'Correo', dd: site.email, href: `mailto:${site.email}` },
-                { dt: 'Estudio', dd: site.direccion },
+                { dt: 'Estudio', dd: site.direccion, href: site.mapaHref },
                 { dt: 'Horario', dd: site.horario },
               ].map((fila) => (
                 <div
                   key={fila.dt}
-                  className="hairline-t grid grid-cols-[6.5rem_1fr] gap-4 py-4 last:border-b last:border-linea"
+                  className="grid grid-cols-[6.5rem_1fr] gap-4 border-t border-piedra py-4 last:border-b"
                   data-reveal
                 >
-                  <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-papel-dim">
+                  <dt className="text-[0.75rem] font-medium uppercase tracking-[0.1em] text-gris">
                     {fila.dt}
                   </dt>
-                  <dd className="text-[0.9375rem] text-papel">
+                  <dd className="text-[0.9875rem] text-carbon">
                     {fila.href ? (
                       <a
                         href={fila.href}
-                        className="transition-colors hover:text-bronce-vivo"
+                        className="transition-colors hover:text-marino"
                         {...(fila.href.startsWith('http')
                           ? { target: '_blank', rel: 'noreferrer' }
                           : {})}
@@ -158,25 +139,32 @@ export function Contacto() {
                 </div>
               ))}
             </dl>
+
+            <div className="mt-10 aspect-[4/3] overflow-hidden border border-piedra" data-reveal>
+              <iframe
+                title="Mapa del estudio en Cochrane, Valparaíso"
+                src={site.mapaEmbed}
+                className="h-full w-full border-0"
+                loading="lazy"
+              />
+            </div>
           </div>
 
-          <div className="lg:col-span-5 lg:col-start-8" data-reveal data-reveal-delay="0.15">
-            <div className="border border-linea p-7 md:p-9">
-              <h3 className="font-display text-2xl text-papel">{contacto.formulario.titulo}</h3>
-              <p className="mt-2 text-sm text-papel-dim">{contacto.formulario.subtitulo}</p>
+          <div className="lg:col-span-6 lg:col-start-7" data-reveal data-reveal-delay="0.1">
+            <div className="border border-piedra bg-niebla p-7 md:p-10">
+              <h3 className="font-serif text-[1.65rem] text-marino">{contacto.formulario.titulo}</h3>
+              <p className="mt-2 text-sm text-carbon-suave">{contacto.formulario.subtitulo}</p>
 
-              <form
-                ref={formRef}
-                className="mt-8 space-y-6"
-                onSubmit={enviar}
-                noValidate
-              >
+              <form ref={formRef} className="mt-8 space-y-6" onSubmit={enviar} noValidate>
                 {campo('nombre', 'Nombre y apellido', 'text', true, 'name')}
                 {campo('telefono', 'Teléfono', 'tel', true, 'tel')}
                 {campo('correo', 'Correo (opcional)', 'email', false, 'email')}
 
                 <div>
-                  <label htmlFor="mensaje" className="caratula text-papel-dim">
+                  <label
+                    htmlFor="mensaje"
+                    className="text-[0.75rem] font-medium uppercase tracking-[0.12em] text-gris"
+                  >
                     Cuente brevemente su situación
                   </label>
                   <textarea
@@ -188,9 +176,7 @@ export function Contacto() {
                     autoComplete="off"
                     aria-invalid={errores.mensaje ? true : undefined}
                     aria-describedby={errores.mensaje ? 'mensaje-error' : undefined}
-                    className={`mt-2 w-full resize-none border-b bg-transparent pb-3 text-papel outline-none transition-colors disabled:opacity-50 ${
-                      errores.mensaje ? 'border-error' : 'border-linea focus:border-bronce'
-                    }`}
+                    className={`${claseInput(Boolean(errores.mensaje))} resize-none`}
                   />
                   {errores.mensaje && (
                     <p id="mensaje-error" className="mt-2 text-sm text-error" role="alert">
@@ -207,9 +193,9 @@ export function Contacto() {
                       disabled={enviando}
                       aria-invalid={errores.privacidad ? true : undefined}
                       aria-describedby={errores.privacidad ? 'privacidad-error' : undefined}
-                      className="mt-1 h-4 w-4 shrink-0 accent-bronce"
+                      className="mt-1 h-4 w-4 shrink-0 accent-marino"
                     />
-                    <span className="text-sm leading-relaxed text-papel-dim">
+                    <span className="text-sm leading-relaxed text-carbon-suave">
                       {contacto.formulario.privacidad}
                     </span>
                   </label>
@@ -223,7 +209,7 @@ export function Contacto() {
                 <button
                   type="submit"
                   disabled={enviando}
-                  className="btn-bronce w-full justify-center disabled:cursor-not-allowed disabled:opacity-60"
+                  className="btn-marino w-full disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {enviando ? contacto.formulario.enviando : contacto.formulario.enviar}
                 </button>

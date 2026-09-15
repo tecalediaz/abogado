@@ -1,64 +1,69 @@
 ---
 name: bioglio-penal
 description: >-
-  Mantiene y extiende el sitio de Ramiro Machton (abogado penalista).
-  Sistema editorial oscuro: tinta + papel + bronce, tipografías Besley /
-  Archivo / IBM Plex Mono, animaciones GSAP + Lenis. Usar para nuevas
+  Mantiene y extiende el sitio de Ramiro Machton (abogado penalista en
+  Valparaíso). Sistema Plaza Justicia: niebla + piedra + marino, acento
+  rojo solo para urgencia, Ibarra Real Nova + Figtree. Usar para nuevas
   secciones, cambios de copy o de paleta.
 ---
 
-# Sitio Ramiro Machton — sistema editorial oscuro
+# Sitio Ramiro Machton — Plaza Justicia
 
-Un solo tema (oscuro), sin modo claro. Todo el contenido vive en
-`src/site/content.ts`; los componentes en `src/site/`.
+Estudio unipersonal penal en Valparaíso, a pasos de la Corte de Apelaciones.
+Todo el contenido vive en `src/site/content.ts`; los componentes en `src/site/`.
 
 ## Paleta (tokens en `@theme`, `src/styles/globals.css`)
 
 | Rol | Hex | Clase |
 |-----|-----|-------|
-| Fondo tinta | `#141210` | `bg-tinta` |
-| Fondo alterno | `#1b1815` | `bg-tinta-2` |
-| Texto papel | `#e9e2d3` | `text-papel` |
-| Texto atenuado | `#a29a87` | `text-papel-dim` |
-| Acento bronce | `#b4854d` | `bronce` |
-| Bronce vivo (hover) | `#d2a468` | `bronce-vivo` |
-| Líneas | `#332e26` | `border-linea` |
+| Fondo | `#F3F5F7` | `bg-niebla` |
+| Superficie | `#ffffff` | `bg-white` |
+| Piedra / líneas | `#D5DCE3` | `border-piedra` |
+| Marino | `#1A2744` | `bg-marino` / `text-marino` |
+| Texto | `#1C2128` | `text-carbon` |
+| Urgencia (solo CTA) | `#B4232C` | `bg-urgencia` / `btn-urgencia` |
 
-No reintroducir el dorado `#d4af37` ni el morado del diseño anterior.
+No reintroducir Jost, fondos `noche` ni el sistema Marval.
 
 ## Tipografía (Google Fonts en `index.html`)
 
-- **Besley** (`font-display`): titulares, serif Clarendon.
-- **Archivo** (`font-sans`): cuerpo.
-- **IBM Plex Mono** (`font-mono`): etiquetas "carátula" — firma visual.
+- **Ibarra Real Nova** (`font-serif`): titulares.
+- **Figtree** (`font-sans`): cuerpo y UI.
 
-## Utilidades propias
+## Utilidades
 
-`container-rb`, `caratula`, `btn-bronce`, `btn-fantasma`, `hairline-t`,
-`.duotono` (imágenes), `.grain` (grano global).
+`container-mv`, `btn-urgencia`, `btn-marino`, `btn-contorno`, `copete`, `titulo-seccion`.
 
 ## Animaciones (`src/site/Animaciones.tsx`)
 
-- Lenis (scroll suave) + GSAP ScrollTrigger + SplitText.
-- Atributos: `data-split` (titulares por líneas), `data-reveal` /
-  `data-reveal-delay`, `data-parallax` (imágenes).
-- `prefers-reduced-motion` desactiva todo (clase `reduce-motion` en `<html>`).
-- Los elementos `[data-split]`/`[data-reveal]` arrancan en `opacity: 0` vía CSS.
+Scroll nativo + IntersectionObserver. `data-reveal` / `data-reveal-delay`.
+`prefers-reduced-motion` desactiva todo.
+
+## Estructura (`App.tsx`)
+
+BarraUrgencia + Header (sticky) → Hero (retrato + tesis) → Proceso (4 etapas)
+→ Lugar (foto Corte de Apelaciones) → Áreas (lista editorial) → Abogado
+(bio + línea de tiempo 2017–2022) → Orientación (2 notas) → Contacto
+(datos + mapa OSM + formulario simulado) → Footer marino.
+Flotante: `VolverArriba`. Sin chatbot.
 
 ## Marca y assets
 
 | Archivo | Uso |
 |---------|-----|
-| `public/favicon.png` | Favicon y apple-touch-icon |
-| `public/logo-machton.png` | Wordmark en header y footer (`SiteLogo`) |
-| `src/site/SiteLogo.tsx` | Componente del logo |
-
-Rutas también en `site.logo` y `site.favicon` (`content.ts`).
+| `public/favicon.png` | Favicon |
+| `public/logo-machton.png` | Wordmark (`SiteLogo`) |
+| `public/perfil-machton.png` | Retrato (hero y abogado) |
+| `public/valparaiso-corte.jpg` | Lugar (Wikimedia, Corte de Apelaciones) |
+| `public/valparaiso-plaza.jpg` | Orientación (Plaza Sotomayor) |
+| `public/valparaiso-cerros.jpg` | Orientación (Cerro Alegre) |
+| `public/logo-tecalediaz.png` | Crédito del footer |
 
 ## Reglas
 
-- Sin cards con sombras ni bordes redondeados: retícula, líneas finas y aire.
-- Secciones: Hero → Áreas (acordeón) → Método (`bg-tinta-2`) → Perfil → Contacto (`bg-tinta-2`) → Footer.
-- El menú móvil vive FUERA del `<header>` (el backdrop-blur crea un containing block que rompe `position: fixed`).
-- Mantener disclaimer legal en `content.ts` y footer (sin referencias a demo).
+- Barra roja de urgencia siempre visible: llamar / WhatsApp.
+- Header claro con nav en desktop; overlay en móvil.
+- El rojo solo en urgencia. El resto es niebla, blanco y marino.
+- Formulario simulado. Llamar, WhatsApp y el envío del form abren el aviso demo de tecAlediaz (`AvisoDemo`). No contactan al estudio.
+- Disclaimer en `content.ts` y footer.
 - Checklist: `npm run build` OK; probar 390 px / 768 px / desktop.

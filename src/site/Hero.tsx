@@ -1,69 +1,41 @@
 import { hero, site } from './content'
-import { SaludoAudio } from './SaludoAudio'
 
 export function Hero() {
   return (
-    <section id="inicio" className="relative overflow-hidden">
-      <div className="container-rb grid min-h-svh grid-cols-1 items-end gap-10 pb-14 pt-32 lg:grid-cols-12 lg:gap-6 lg:pb-20">
-        {/* Columna de texto */}
-        <div className="lg:col-span-7">
-          <p className="caratula" data-reveal>
-            {hero.caratula}
-          </p>
-
-          <h1
-            className="mt-6 font-display text-[clamp(3.25rem,11vw,8.5rem)] font-medium leading-[0.95] tracking-[-0.02em] text-papel"
-            data-split
-          >
-            {site.nombre}
-            <br />
-            {site.apellido}
-            <span className="text-bronce">.</span>
+    <section id="inicio" className="relative overflow-hidden bg-niebla">
+      <div className="container-mv grid items-center gap-12 py-16 md:grid-cols-12 md:gap-10 md:py-24 lg:py-28">
+        <div className="md:col-span-7">
+          <p className="copete">{hero.copete}</p>
+          <h1 className="mt-5 max-w-xl font-serif text-[clamp(2.35rem,6vw,4.35rem)] font-medium leading-[1.05] tracking-[-0.03em] text-marino">
+            {hero.titulo}
           </h1>
-
-          <p
-            className="mt-8 max-w-xl text-lg leading-relaxed text-papel-dim"
-            data-reveal
-            data-reveal-delay="0.15"
-          >
+          <p className="mt-6 max-w-md text-[1.0625rem] leading-relaxed text-carbon-suave">
             {hero.bajada}
           </p>
-
-          <div className="mt-10 flex flex-wrap items-center gap-4" data-reveal data-reveal-delay="0.3">
-            <SaludoAudio />
-            <a href="#contacto" className="btn-fantasma">
-              Consultar una causa
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href={site.telefonoHref} className="btn-urgencia">
+              {hero.ctaUrgencia}
+            </a>
+            <a href="#contacto" className="btn-contorno">
+              {hero.ctaConsulta}
             </a>
           </div>
         </div>
 
-        {/* Retrato duotono */}
-        <div className="relative lg:col-span-5" data-reveal data-reveal-delay="0.2">
-          <div className="relative overflow-hidden border border-linea">
-            <img
-              src={hero.retrato}
-              alt={hero.retratoAlt}
-              className="aspect-[4/5] w-full scale-110 object-cover"
-              data-parallax
-              loading="eager"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-tinta/60 via-transparent to-transparent" />
-          </div>
-          <figcaption className="mt-3 flex items-baseline justify-between font-mono text-[0.625rem] uppercase tracking-[0.2em] text-papel-dim">
-            <span>{site.titulo}</span>
-            <span>{site.matricula}</span>
+        <figure className="relative md:col-span-5">
+          <div className="absolute -inset-3 border border-piedra md:-inset-4" aria-hidden />
+          <img
+            src={hero.retrato}
+            alt={hero.retratoAlt}
+            className="relative z-10 aspect-[4/5] w-full object-cover object-[center_18%]"
+            width={720}
+            height={900}
+            fetchPriority="high"
+          />
+          <figcaption className="relative z-10 mt-4 text-[0.8125rem] tracking-[0.04em] text-gris">
+            {hero.pieFoto}
           </figcaption>
-        </div>
-      </div>
-
-      {/* Línea de guardia al pie del hero */}
-      <div className="hairline-t">
-        <div className="container-rb flex flex-wrap items-center justify-between gap-3 py-4">
-          <p className="caratula text-papel-dim">{hero.guardia}</p>
-          <p className="font-mono text-[0.625rem] uppercase tracking-[0.2em] text-papel-dim">
-            {site.ciudad}
-          </p>
-        </div>
+        </figure>
       </div>
     </section>
   )
